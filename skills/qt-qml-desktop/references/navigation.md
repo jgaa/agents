@@ -1,0 +1,8 @@
+# Left navigation
+
+- Use an `ApplicationWindow` with a horizontal layout containing a left rail and a growing content pane. Define destinations once with stable route IDs, translated labels, and icons. Bind the selected delegate and displayed page to the same current route. Keep auxiliary dialogs separate from destination selection.
+- Wide mode shows icons and labels. Compact mode keeps icons, selected state, keyboard behavior, and accessible names, with tooltips for discovery. A scrollable rail keeps routes reachable in short windows. Keep the same delegate and route state when the rail changes mode.
+- Store the user's collapse preference separately from the computed compact state. Derive the breakpoint from the expanded rail and minimum usable content width, using the same logical metrics as the layout. Availability changes should never overwrite the preference. At widths that force compact mode, disable or hide the expand action, or label it as a preference for wider windows. Keep focus on the active control across a resize.
+- Choose page lifetimes deliberately. Keep durable selection, drafts, and other state in models if a page unloads. Use lazy loaders for expensive views where appropriate. For list/detail pages, consider stacking detail in compact mode and showing both panes when space permits, with selection and back behavior preserved.
+
+The bundled [application window](../assets/desktop-example/qml/Main.qml) uses a persisted collapse preference and a scale-aware breakpoint. Its 60/185 logical-pixel rail widths and 660-pixel threshold are example values to tune against the new app’s content.

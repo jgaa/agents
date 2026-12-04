@@ -1,0 +1,6 @@
+# Verification
+
+- Build the CMake target, run the generated QML lint target, and launch from the build. Use a Qt Quick Test harness with fake models for interactions and Qt Test for C++ settings and CLI behavior. The [bundled smoke commands](../assets/desktop-example/BUILD.md) exercise the example through both launch paths.
+- Exercise the rail on both sides of the breakpoint at default and increased UI scale. Verify selection, focus, accessible names, clipping, and preference restoration after widening. Check theme propagation to Controls, popups, focus, selection, and disabled states.
+- Launch the native executable and the installed Flatpak into disposable profile directories. Use two profiles with different saved settings, confirm settings/data/cache/log destinations and process isolation, and verify default launch still uses default paths. Try a path with spaces, a missing argument, and an inaccessible sandbox path. Check that help and invalid invocations perform no writes.
+- Set and save a logging configuration. Restart with each logging override separately and then together, check effective sink output, and restart without flags to verify saved values. Test a file-open failure and confirm it is visible. Use the packaged command with application flags after the app ID so the test covers forwarding and sandbox permissions.

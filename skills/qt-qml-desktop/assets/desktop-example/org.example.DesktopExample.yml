@@ -1,0 +1,23 @@
+app-id: org.example.DesktopExample
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+command: desktop-example
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+modules:
+  - name: desktop-example
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DFETCHCONTENT_SOURCE_DIR_LOGFAULT=/run/build/desktop-example/logfault-source
+    sources:
+      - type: dir
+        path: .
+      - type: archive
+        url: https://codeload.github.com/jgaa/logfault/tar.gz/900b6f0227b52974b225cb476212fab72587d31e
+        sha256: e85384b51abff607b00acd04ac7aaf188d710ab8c19e289970838970e5edbc32
+        dest-filename: logfault.tar.gz
+        dest: logfault-source

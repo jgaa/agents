@@ -1,19 +1,34 @@
 ---
 name: qt-qml-desktop
-description: Build or extend Qt 6 desktop apps with C++ and QML for scalable controls, a compact and expanded left navigator, appearance settings, logfault, and isolated CLI profiles in native and Flatpak launches.
+description: Create, extend or review Qt 6 C++ and QML desktop applications, including adaptive tablet and phone layouts, styling, navigation, settings, list/detail workspaces, editing, zoom, status, keyboard access, copy, logfault and Flatpak profiles.
 ---
 
-# Qt/QML desktop apps
+# Qt Quick desktop applications
 
-Start from the [bundled desktop example](assets/desktop-example/BUILD.md) for a runnable C++/QML app and Flatpak manifest. It includes the source and build configuration. The build instructions identify toolchain requirements and how to fetch the pinned logfault dependency. Adapt the example's app ID, routes, branding, and Qt baseline to the target project.
+Read the target project's instructions first. Inspect the nearest working sibling and reuse its actions, models and styled controls. Load only the matching rows below. For example, a Voice preferences change starts with Settings, a broken Ctrl+wheel gesture with Zoom. Follow links only for dependencies you actually change.
 
-For a new project, establish one runnable vertical slice with an application window, two routes, appearance and logging settings, and the same CLI in both launch modes. For a focused change, read only the references it touches.
+| Task | Read |
+| --- | --- |
+| New application | [Skeleton](references/skeleton.md) |
+| Module, controls, sizing | [Components](references/components.md) |
+| Themes, palette, typography | [Appearance](references/appearance.md) |
+| App rail and route lifetime | [Navigation](references/navigation.md) |
+| Preference sections and forms | [Settings](references/settings.md) |
+| Chat, workflow, transcript or comparable feature | [Workspaces](references/workspaces.md) |
+| Create, edit, rename, delete | [Item editing](references/items.md) |
+| Prioritize content or review screenshots | [Layout review](references/layout.md) |
+| Application scale and wheel handling | [Zoom](references/zoom.md) |
+| Transient feedback and RAII | [Status](references/status.md) |
+| Shortcuts, focus and accessibility | [Keyboard](references/keyboard.md) |
+| Selection, clipboard and diagnostics | [Copy](references/copy.md) |
+| Logging settings and CLI | [Logging](references/logging.md) |
+| Live diagnostics | [Log viewer](references/log-viewer.md) |
+| Touch and narrow screens | [Adaptive layouts](references/adaptive.md) |
+| Startup and isolation | [Profiles](references/profiles.md) |
+| Test plan or release check | [Verification](references/verification.md) |
 
-- [Components and scaling](references/components.md) for the CMake module, typed QML interfaces, and reusable controls.
-- [Left navigation](references/navigation.md) for wide and compact layouts, breakpoints, and keyboard access.
-- [Styles and appearance](references/appearance.md) for Qt Quick Controls styles, semantic colors, and persisted appearance.
-- [Logging and settings](references/logging.md) for logfault sinks and per-run CLI precedence.
-- [Native and Flatpak profiles](references/profiles.md) for startup ordering, path isolation, and launch commands.
-- [Verification](references/verification.md) for testing UI states and the real native and installed Flatpak launch paths.
+## Every change
 
-Keep the target project's root instructions short. For a new repository, adapt [the example AGENTS.md](AGENTS.md) to record its actual build commands and route agents to the relevant project documentation.
+Identify the user's next action and the content they need to see while doing it. Give that content the growing area. Keep QML declarative and business state in typed models. Use translated labels, shared metrics and semantic colors. Give every command a keyboard path, visible focus and an accessible name. Make useful values copyable. Preserve selection and drafts on resize.
+
+Check the affected task at normal and increased zoom, with long values and keyboard alone. Respect project build and test permissions. Distinguish observed results from proposed checks. Never claim a visual review from lint alone.

@@ -1,0 +1,9 @@
+# Starting an application
+
+Use the [runnable example](../assets/desktop-example/BUILD.md) as a build and startup seed. It demonstrates a subset. Implement the following in stages, opening the indicated guide as you reach each stage. Adapt [project instructions](../AGENTS.md). Replace example IDs, icons, URI, desktop file, manifest, executable and organization consistently.
+
+1. Establish [components](components.md) and [profiles](profiles.md). Set project(Name VERSION x.y.z LANGUAGES CXX) in CMake with a real version. Generate a header with configure_file and @PROJECT_VERSION@. Set QCoreApplication::applicationVersion via setApplicationVersion before CLI handling. Use the same value for --version and Help → About. Show the runtime qVersion(), build Qt version QT_VERSION_STR, app name, license, project link and Copy version information. Verify by changing the CMake version once.
+2. Connect [logging](logging.md) before loading QML. Provide separate console, file and [viewer](log-viewer.md) sinks. Include a working Logging section, CLI help and failure reporting from day one.
+3. Build an ApplicationWindow with desktop menus, [navigation](navigation.md), one real feature plus Settings, and a persistent footer with [status](status.md) and [zoom](zoom.md). Put collapse at the top, feature routes next, Settings and About at the bottom. Offer a project link only when configured. Opening an external link must preserve the route.
+4. Implement [appearance](appearance.md) and [settings](settings.md). Start with System, Light, Dark and High Contrast presets over an available Controls style. Include Appearance, Logging and Log viewer. Avoid placeholder destinations.
+5. Wire [keyboard actions](keyboard.md) and test launch, edit, relaunch and profile isolation per [verification](verification.md). For desktop file selection prefer the platform dialog or portal. Avoid Qt Labs. Respect project approval rules for new dependencies.

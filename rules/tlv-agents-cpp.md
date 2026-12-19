@@ -107,4 +107,4 @@ nextappd create-client-cert [cci-options]
 * For QML, never use components from Qt Labs.
 * Don't add new Qt libraries without asking first
 * Use lowerCamelCase for QSettings key names within slash-separated groups.
-
+* Never use Qt's horrific QML file or directory browser when a native alternative is available. 
